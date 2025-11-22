@@ -1,0 +1,178 @@
+{
+	"info": {
+		"_postman_id": "12345678-1234-1234-1234-123456789012",
+		"name": "Stocky",
+		"description": "API collection for Stocky application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the server is running"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Reward",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userId\": \"12\",\n  \"symbol\": \"RELIANCE\",\n  \"shares\": 1.25,\n  \"timestamp\": \"2025-01-10T10:05:00Z\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/reward",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"reward"
+					]
+				},
+				"description": "Create a new reward with stock shares and generate ledger entries"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Today Stocks",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/today-stocks/12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"today-stocks",
+						"12"
+					]
+				},
+				"description": "Get all rewards for a user that were created today"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Historical INR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/historical-inr/12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"historical-inr",
+						"12"
+					]
+				},
+				"description": "Get historical INR values grouped by date for a user"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Stats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/stats/12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"stats",
+						"12"
+					]
+				},
+				"description": "Get today's rewards summary and current portfolio value for a user"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Portfolio",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/portfolio/12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"portfolio",
+						"12"
+					]
+				},
+				"description": "Get complete portfolio with current prices and values for a user"
+			},
+			"response": []
+		},
+		{
+			"name": "Reverse Reward",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/reward/1/reverse",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"reward",
+						"1",
+						"reverse"
+					]
+				},
+				"description": "Reverse a reward by creating opposite ledger entries. Never deletes entries."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "12",
+			"type": "string"
+		}
+	]
+}
