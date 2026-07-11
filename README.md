@@ -1458,7 +1458,7 @@ The application uses Logrus for structured logging. Logs include:
 ## Graceful Shutdown
 
 The server supports graceful shutdown on receiving SIGINT or SIGTERM signals, ensuring:
-- Active connections are completed
+- Active connections are all completed
 - Database connections are properly closed
 - Resources are cleaned up
 
